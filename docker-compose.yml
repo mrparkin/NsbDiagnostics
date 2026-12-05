@@ -1,0 +1,18 @@
+# docker compose up -d
+#   fake ServiceControl : http://localhost:33333/api/errors/summary
+#   Aspire dashboard    : http://localhost:18888   (traces from the agent arrive on OTLP gRPC :4317)
+services:
+  fake-servicecontrol:
+    build:
+      context: .
+      dockerfile: src/FakeServiceControl/Dockerfile
+    ports:
+      - "33333:33333"
+
+  aspire-dashboard:
+    image: mcr.microsoft.com/aspire/dashboard:latest
+    ports:
+      - "18888:18888"   # UI
+      - "4317:18889"    # OTLP gRPC
+    environment:
+      ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"   # local use only

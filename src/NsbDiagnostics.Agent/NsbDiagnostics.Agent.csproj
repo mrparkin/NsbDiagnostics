@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <!-- Floating versions so the first restore picks the latest stable.
+       After it works, run `dotnet list package` and pin what you got. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.*" />
+    <PackageReference Include="OllamaSharp" Version="5.*" />
+    <PackageReference Include="ModelContextProtocol" Version="2.*" />
+    <PackageReference Include="OpenTelemetry" Version="1.*" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.*" />
+  </ItemGroup>
+
+  <!-- Build the MCP server whenever the agent is built, because AgentRunner launches it without
+       building first (dotnet run, no-build flag). ReferenceOutputAssembly=false means build order only. -->
+  <ItemGroup>
+    <ProjectReference Include="..\NsbDiagnostics.Mcp\NsbDiagnostics.Mcp.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

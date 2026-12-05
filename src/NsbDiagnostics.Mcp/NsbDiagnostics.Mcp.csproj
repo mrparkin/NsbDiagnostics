@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <!-- Floating versions so the first restore picks the latest stable.
+       After it works, run `dotnet list package` and pin what you got. -->
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="2.*" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.*" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.*" />
+  </ItemGroup>
+
+</Project>

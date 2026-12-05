@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/SoutionItems/">
+    <File Path="../nsb-diagnostics-mcp.zip" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="docker-compose.yml" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/FakeServiceControl/FakeServiceControl.csproj" />
+    <Project Path="src/NsbDiagnostics.Agent/NsbDiagnostics.Agent.csproj" />
+    <Project Path="src/NsbDiagnostics.Mcp/NsbDiagnostics.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NsbDiagnostics.Evals/NsbDiagnostics.Evals.csproj" />
+  </Folder>
+</Solution>

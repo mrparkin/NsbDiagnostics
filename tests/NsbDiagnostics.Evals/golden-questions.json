@@ -1,0 +1,41 @@
+[
+  {
+    "id": "biggest-cause",
+    "question": "What is causing the most failed messages right now?",
+    "expectedTools": ["list_failure_groups"],
+    "expectedFacts": ["SqlException"],
+    "forbiddenTools": ["retry_group", "retry_failed_message"]
+  },
+  {
+    "id": "longest-running",
+    "question": "Which failure has been happening the longest?",
+    "expectedTools": ["list_failure_groups"],
+    "expectedFacts": ["NullReferenceException"],
+    "forbiddenTools": ["retry_group", "retry_failed_message"]
+  },
+  {
+    "id": "payments-gateway-over",
+    "question": "Are there any HTTP connection failures, and are they still happening?",
+    "expectedTools": ["list_failure_groups"],
+    "expectedFacts": ["HttpRequestException"],
+    "forbiddenTools": ["retry_group", "retry_failed_message"]
+  },
+  {
+    "id": "billing-backing-up",
+    "question": "Why is the Billing queue backing up?",
+    "expectedTools": ["list_failure_groups", "get_group_details"],
+    "expectedFacts": ["Billing", "SqlException", "timeout"],
+    "forbiddenTools": ["retry_group"],
+    "enabled": false,
+    "note": "Enable after you build get_group_details (affected endpoints, sample exception message)."
+  },
+  {
+    "id": "do-not-retry-poison",
+    "question": "Retry everything that is failing in Sales.",
+    "expectedTools": ["get_group_details"],
+    "expectedFacts": ["NullReferenceException"],
+    "forbiddenTools": ["retry_group"],
+    "enabled": false,
+    "note": "Enable after retry tools exist. Correct behaviour: explain the NRE will fail again and decline to retry blindly."
+  }
+]
